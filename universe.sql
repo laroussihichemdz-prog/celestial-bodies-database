@@ -16,29 +16,35 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
-DROP DATABASE universe;
---
--- Name: universe; Type: DATABASE; Schema: -; Owner: freecodecamp
---
-
-CREATE DATABASE universe WITH TEMPLATE = template0 ENCODING = 'UTF8' LC_COLLATE = 'C.UTF-8' LC_CTYPE = 'C.UTF-8';
-
-
-ALTER DATABASE universe OWNER TO freecodecamp;
-
-\connect universe
-
-SET statement_timeout = 0;
-SET lock_timeout = 0;
-SET idle_in_transaction_session_timeout = 0;
-SET client_encoding = 'UTF8';
-SET standard_conforming_strings = on;
-SELECT pg_catalog.set_config('search_path', '', false);
-SET check_function_bodies = false;
-SET xmloption = content;
-SET client_min_messages = warning;
-SET row_security = off;
-
+ALTER TABLE IF EXISTS ONLY public.star DROP CONSTRAINT IF EXISTS star_galaxy_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.satellite DROP CONSTRAINT IF EXISTS satellite_planet_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.planet DROP CONSTRAINT IF EXISTS planet_star_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.moon DROP CONSTRAINT IF EXISTS moon_planet_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.star DROP CONSTRAINT IF EXISTS star_pkey;
+ALTER TABLE IF EXISTS ONLY public.star DROP CONSTRAINT IF EXISTS star_name_key;
+ALTER TABLE IF EXISTS ONLY public.satellite DROP CONSTRAINT IF EXISTS satellite_pkey;
+ALTER TABLE IF EXISTS ONLY public.satellite DROP CONSTRAINT IF EXISTS satellite_name_key;
+ALTER TABLE IF EXISTS ONLY public.planet DROP CONSTRAINT IF EXISTS planet_pkey;
+ALTER TABLE IF EXISTS ONLY public.planet DROP CONSTRAINT IF EXISTS planet_name_key;
+ALTER TABLE IF EXISTS ONLY public.moon DROP CONSTRAINT IF EXISTS moon_pkey;
+ALTER TABLE IF EXISTS ONLY public.moon DROP CONSTRAINT IF EXISTS moon_name_key;
+ALTER TABLE IF EXISTS ONLY public.galaxy DROP CONSTRAINT IF EXISTS galaxy_pkey;
+ALTER TABLE IF EXISTS ONLY public.galaxy DROP CONSTRAINT IF EXISTS galaxy_name_key;
+ALTER TABLE IF EXISTS public.star ALTER COLUMN star_id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.satellite ALTER COLUMN satellite_id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.planet ALTER COLUMN planet_id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.moon ALTER COLUMN moon_id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.galaxy ALTER COLUMN galaxy_id DROP DEFAULT;
+DROP SEQUENCE IF EXISTS public.star_star_id_seq;
+DROP TABLE IF EXISTS public.star;
+DROP SEQUENCE IF EXISTS public.satellite_satellite_id_seq;
+DROP TABLE IF EXISTS public.satellite;
+DROP SEQUENCE IF EXISTS public.planet_planet_id_seq;
+DROP TABLE IF EXISTS public.planet;
+DROP SEQUENCE IF EXISTS public.moon_moon_id_seq;
+DROP TABLE IF EXISTS public.moon;
+DROP SEQUENCE IF EXISTS public.galaxy_galaxy_id_seq;
+DROP TABLE IF EXISTS public.galaxy;
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
@@ -486,6 +492,14 @@ ALTER TABLE ONLY public.star
 
 ALTER TABLE ONLY public.moon
     ADD CONSTRAINT moon_planet_id_fkey FOREIGN KEY (planet_id) REFERENCES public.planet(planet_id);
+
+
+--
+-- Name: planet planet_star_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: freecodecamp
+--
+
+ALTER TABLE ONLY public.planet
+    ADD CONSTRAINT planet_star_id_fkey FOREIGN KEY (star_id) REFERENCES public.star(star_id);
 
 
 --
